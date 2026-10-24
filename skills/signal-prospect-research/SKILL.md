@@ -1,160 +1,55 @@
 ---
 name: signal-prospect-research
-description: Turn an offer premise and signal questions into a ranked company-and-buyer target list. Use when the user asks to find companies with externally verifiable problems, identify the best-fit people at those companies, run LinkedIn or Sales Navigator research through available tools, and return evidence-backed prospects with sources.
+description: Find and verify company or person signals, check company fit, and identify relevant people with minimal public-source enrichment. Use for prospect discovery and research, not experiment methodology selection or message sending.
 ---
 
-# Signal Prospect Research
+# Signal prospect research
 
-## Goal
+## Boundary and inputs
 
-- Turn a vague outbound idea into a tight research contract: offer -> premise -> signals -> companies -> people.
-- Find companies showing real external evidence that the premise is live.
-- Pick the smallest credible stakeholder set, starting with the most likely owner.
+Use the selected methodology and experiment. `audienti-methodology`, when selected, owns experiment design and interpretation. This skill owns external evidence collection and minimal person research. It can also run independently from a clear research brief.
 
-## Default stance
+Read existing records and progress before repeating work. Obtain the premise, company criteria, candidate roles and relevance, signal questions, freshness and batch limits from the brief. Normalize casual input. Ask only for missing decisions that change the research. Do not silently redefine the audience to make a candidate fit.
 
-- This skill is read-only by default. Do not write to Exo unless the user explicitly asks for writeback.
-- Do not invent signal matches, buyer ownership, or recency.
-- Prefer a short ranked list with strong evidence over a big weak list.
+In a standalone session, return findings without writing to external systems unless authorized. In an Exo workspace, an instruction to research and save prospects includes writeback through its supported records workflow. Honor existing workspace authorization instead of repeatedly asking permission. This never authorizes outreach or paid services.
 
-## Inputs to ask for if missing
+## Signal definition
 
-- What is the offer or product being sold.
-- What is the premise. Use one sentence starting with "This offer matters when..."
-- What titles, role families, or buyer functions matter most.
-- How many companies and how many people per company are needed.
-- Geography, industry, size, or stage constraints.
+Use [signal shape](references/signal-shape.md). Each question has company or person scope, a match rule and observation methods. Split a mixed-scope question into separate questions. For multiple signals, evaluate any/all against the same target. Never combine unrelated people's evidence to satisfy an all rule.
 
-If the user gives a loose explanation instead of structured inputs, normalize it yourself before researching.
+Record yes, no or unknown with source URLs, observation date and event date when known. An inaccessible page or unsuccessful search is unknown, not no. Distinguish the event date from the date you discovered it. A job listing proves neither incremental headcount nor pain or intent.
 
-## Core model
+## Find and check companies
 
-Use this exact reasoning sequence:
+Start with public primary evidence: company sites, employer-linked vacancies, announcements and public statements. Use the host's available search and browser tools. Additional providers are optional. Do not require credentials or bulk scraping just because several profile URLs exist.
 
-1. `offer`
-   - What is being sold.
-2. `premise`
-   - The prediction about when the offer matters.
-3. `signals`
-   - Externally checkable questions that would make the premise more likely true.
-4. `company matches`
-   - Specific companies with evidence that one or more signals are live.
-5. `people`
-   - The smallest credible buyer set at each matched company.
+For company signals, check the company's audience criteria and company evidence first, then find relevant people there. For person signals, verify that person's evidence and separately check their employer against company criteria. Keep the two evaluations separate.
 
-Use the signal shape in `references/signal-shape.md`.
+A company result includes stable identity, each material fit criterion (met, not met or unknown), signal answer and evidence, counterevidence and remaining uncertainty. GTM headcount is not sales headcount. A search result snippet or a profile URL alone does not verify a current title. Prefer dated first-party role evidence and corroborate older evidence when current role matters. Preserve conflicting sources and mark unresolved conflicts.
 
-## Workflow
+Use the optional [tool recipes](references/tool-recipes.md) only when the relevant connector is available and its use is authorized. Verify current tool schemas before calling. Do not guess browser/account identity or bypass access restrictions. Continue public research when it remains useful.
 
-### 1) Normalize the request into signal objects
+## Identify people and minimally enrich
 
-For each signal, define:
+Resolve the people-per-company ceiling from an explicit experiment override, otherwise the workspace setting, otherwise five. Usually seek more than one relevant perspective. Return fewer if evidence is weak, and count existing candidates before adding more.
 
-- `name`
-- `question`
-- `scope`: `company`, `person`, or `both`
-- `why_it_matters`
-- `match_rule`
-- `observation_methods`
+For each person, establish only what changes the next decision:
 
-Do not start searching until the signals are clear enough that two different agents would look for roughly the same evidence.
+- Stable identity and current employer.
+- Current role or clearly labeled uncertainty, with supporting sources and dates.
+- Why their actual responsibilities might give them knowledge of the signal's situation.
+- The relevant company/person signal reference and a reason a conversation could be useful.
+- Known public profile or contact channels, without guessing URLs or email addresses.
+- Fit verdict, evidence confidence, unresolved gaps and a useful question for later validation.
 
-### 2) Resolve the live tool surface
+Do not assign informant, champion, buyer, budget ownership or willingness to talk before interaction. People are candidates to learn from. A senior title is not automatically the best route. Account for company size, role changes and distance from the work.
 
-Check what you can actually use in this run.
+Stop enrichment when identity, relevance and a supported next question are clear enough for review. More data is not a goal. If a material fit criterion remains unknown, mark the candidate provisional and surface the precise decision or evidence needed. Do not label them qualified or ready to send.
 
-- If `mcp__unipile` is available, use it for LinkedIn account discovery and LinkedIn or Sales Navigator search.
-- If `mcp__icypeas` is available, use it for LinkedIn company URL discovery, profile URL discovery, and bulk scraping.
-- Use native web research for company-site, news, hiring, trust-center, funding, product, and public-social evidence.
-- If the user explicitly wants Sales Navigator page inspection and a browser connector is available, use the native browser or Chrome path that is actually present. Do not fake direct Sales Navigator access from plain web search.
+## Save and hand off
 
-Use the examples in `references/tool-recipes.md`.
+Use [the output template](references/output-template.md). In an authorized workspace, save facts and evidence in its canonical records with stable identities and deduplication keys, then summarize. Link people to their company and the relevant signal. Keep company evidence attached to the company, rather than duplicating it for each person. Preserve sources and inspection conflicts.
 
-### 3) Run the company research loop
+Record progress: completed checks, record references, unresolved gaps and next action. Report observed facts separately from hypotheses. If no credible match exists, return that result and what remains unknown. Do not pad the batch or declare the premise false from a failed search.
 
-For each candidate company, work in this order:
-
-1. Company site
-2. News or web
-3. LinkedIn company identity
-4. Sales Navigator or LinkedIn search if needed
-
-Keep only signal matches you would actually use in outreach. Drop weak decorative findings.
-
-A usable company match needs:
-
-- company name
-- domain
-- LinkedIn company URL if available
-- 1 to 3 strong signal matches
-- source URLs
-- observed dates when available
-- confidence: `high`, `moderate`, `low`, or `unknown`
-
-### 4) Pick the buyer set
-
-Start with the most likely primary owner, then add only the strongest adjacent operator, sponsor, evaluator, or blocker when it strengthens the case.
-
-Selection rules:
-
-- Tie each person back to the premise or a specific signal.
-- Title alone is not enough.
-- Prefer the smallest credible set.
-- If the company fit is good but the buyer fit is weak, say so directly.
-
-### 5) Verify each person
-
-For each selected person, get:
-
-- full name
-- current title
-- LinkedIn profile URL
-- why they are relevant
-- what evidence supports the fit
-- confidence
-
-If there are 2 or more confirmed LinkedIn profile URLs, prefer bulk scraping over one-by-one scraping.
-
-### 6) Return a ranked output
-
-Use `references/output-template.md`.
-
-Default output shape:
-
-- short thesis
-- ranked companies
-- per-company signal evidence
-- selected people
-- confidence and gaps
-- follow-up search ideas only where evidence is still incomplete
-
-## Research rules
-
-- Company evidence comes before people hunting.
-- Recent evidence beats evergreen theory.
-- External verification beats category stereotypes.
-- Do not present inferred issues as confirmed facts.
-- Keep company-level and person-level signals distinct.
-- If you cannot verify a company signal, do not smuggle it in through a person title.
-- If no strong matches exist, say the motion is weak instead of padding the list.
-
-## Deliverable format
-
-Default: markdown in chat using the template in `references/output-template.md`.
-
-If the user asks for machine-readable output, return JSON with these top-level keys:
-
-- `offer`
-- `premise`
-- `signals`
-- `companies`
-- `summary`
-- `gaps`
-
-## Done when
-
-- The premise is explicit.
-- The signals are explicit and externally checkable.
-- The companies are ranked by evidence strength, not by filler quantity.
-- Each selected person has a real reason to be there.
-- Every non-obvious claim is backed by a source or labeled as an inference.
+This skill ends with research ready for review. It does not draft outreach sequences, send messages, buy data or create a schedule.
