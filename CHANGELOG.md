@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Calculate a 0–100 fit score in code and apply a configurable advancement cutoff.
+
 ## 0.2.1
 
 - Add a qualitative assessment rubric that separates company eligibility, signal evidence, person relevance and confidence. Keep unknown required criteria provisional.

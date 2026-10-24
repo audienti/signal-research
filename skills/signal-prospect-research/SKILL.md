@@ -48,7 +48,7 @@ Stop enrichment when identity, relevance and a supported next question are clear
 
 ## Assess the result
 
-Use [the assessment rubric](references/assessment.md) when the experiment has no established scoring method. Preserve separate company fit, signal evidence, person relevance and confidence. A strong person cannot override a failed or unknown required company criterion.
+Use [the scoring rubric and executable calculator](references/assessment.md). Save the evidence-based bands, then let code compute the score and compare it to the configured cutoff. Act on the resulting disposition without per-prospect approval. Unknown details lower confidence rather than automatically creating a human decision.
 
 ## Save and hand off
 
