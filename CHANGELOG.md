@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Add a qualitative assessment rubric that separates company eligibility, signal evidence, person relevance and confidence. Keep unknown required criteria provisional.
+
 ## 0.2.0
 
 - Separate company fit, signal evidence and person relevance.

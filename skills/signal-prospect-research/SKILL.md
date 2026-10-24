@@ -46,6 +46,10 @@ Do not assign informant, champion, buyer, budget ownership or willingness to tal
 
 Stop enrichment when identity, relevance and a supported next question are clear enough for review. More data is not a goal. If a material fit criterion remains unknown, mark the candidate provisional and surface the precise decision or evidence needed. Do not label them qualified or ready to send.
 
+## Assess the result
+
+Use [the assessment rubric](references/assessment.md) when the experiment has no established scoring method. Preserve separate company fit, signal evidence, person relevance and confidence. A strong person cannot override a failed or unknown required company criterion.
+
 ## Save and hand off
 
 Use [the output template](references/output-template.md). In an authorized workspace, save facts and evidence in its canonical records with stable identities and deduplication keys, then summarize. Link people to their company and the relevant signal. Keep company evidence attached to the company, rather than duplicating it for each person. Preserve sources and inspection conflicts.
