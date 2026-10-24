@@ -1,4 +1,3 @@
-import { pathToFileURL } from 'node:url';
 export const rubricVersion = 'fit-v1';
 const bands = {
   company: { match: 25, plausible: 18, unknown: 5, mismatch: 0 },
@@ -23,9 +22,4 @@ export function scoreProspect(input, cutoff = 70) {
   const advance = score >= cutoff;
   return { score, cutoff, status: advance ? 'advance' : 'below_cutoff', nextAction: advance ? 'prepare_conversation' : 'retain', breakdown,
     explanation: (incompatible ? 'Explicit mismatch makes overall fit zero. ' : '') + Object.entries(bands).map(([key]) => input[key].reason).join(' ') };
-}
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  let raw = ''; for await (const chunk of process.stdin) raw += chunk;
-  const { assessment, cutoff } = JSON.parse(raw);
-  console.log(JSON.stringify(scoreProspect(assessment, cutoff), null, 2));
 }
