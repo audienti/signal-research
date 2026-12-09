@@ -13,6 +13,13 @@ Read existing records and progress before repeating work. Obtain the premise, co
 
 In a standalone session, return findings without writing to external systems unless authorized. In an Exo workspace, an instruction to research and save prospects includes writeback through its supported records workflow. Honor existing workspace authorization instead of repeatedly asking permission. This never authorizes outreach or paid services.
 
+For portable agent-to-agent use, return the structured form in
+[the output contract](references/output-template.md). Caller-supplied experiment,
+company and person references are opaque local identifiers; they need not be CRM
+IDs. Exora or another CRM consumes the result through its own integration. Do not
+require Exo workspace files, credentials or persistence to complete research.
+With supplied evidence only, label its origin and do not claim a live source check.
+
 ## Signal definition
 
 Use [signal shape](references/signal-shape.md). Each question has company or person scope, a match rule and observation methods. Split a mixed-scope question into separate questions. For multiple signals, evaluate any/all against the same target. Never combine unrelated people's evidence to satisfy an all rule.

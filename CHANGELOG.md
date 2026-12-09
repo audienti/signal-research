@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — local, unpublished
+
+- Add an explicit portable JSON research handoff and a supplied-evidence evaluation.
+
 ## 0.3.0
 
 - Calculate a 0–100 fit score in code and apply a configurable advancement cutoff.
